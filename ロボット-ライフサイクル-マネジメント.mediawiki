@@ -90,7 +90,9 @@ Robot Lifecycle Management（以下 RLM）は、BizRobo! の運用管理機能�
     - `-s` で `synchronizer.settings` を保存し終了。（v11.5の場合、`%LOCALAPPDATA%\Kofax RPA\11.5.0.5_549\Configuration` にファイルが生成されます。）
         
 5. **同期テスト** – `Synchronizer.exe --interval 0` で単発同期し、差分が Git に正しくコミットされるか確認。
-6. **昇格／ロールバック 手順を定義** – 開発用環境の更新を確認し、本番用リポジトリにマージ（origin/develop -[pull]-> develop -[merge]-> prod -[push]-> origin/prod）／本番環境の異常を確認し、コミットをリバート（prod -[revert]-> prod -[push]-> origin/prod, prod -[merge]→ develop -[push]-> origin/develop）
+6. **昇格／ロールバック 手順を定義** 
+    - 開発用環境の更新を確認し、本番用リポジトリにマージ（origin/develop -[pull]-> develop -[merge]-> prod -[push]-> origin/prod）
+    - 本番環境の異常を確認し、コミットをリバート（prod -[revert]-> prod -[push]-> origin/prod, prod -[merge]→ develop -[push]-> origin/develop）
 7. **モニタリング／ログ** – Management Console の リポジトリ ビューと Git ログを突き合わせ、想定外の差分が無いか日次でチェック。
 
   
@@ -119,7 +121,7 @@ Robot Lifecycle Management（以下 RLM）は、BizRobo! の運用管理機能�
 
 ## 6. BizRobo!製品ラインナップ別 利用の動機付け
 
-**BizRobo! Basic利用者**
+### BizRobo! Basic利用者
 
 - 開発用 Management Console から本番用 Management Console へのオブジェクト移行のチェックシートを用いた一連の作業がいくつかの単純なコマンド操作で自動化できる。（そしてその変更の記録をすべて履歴として記録できる）
 
@@ -134,7 +136,7 @@ Robot Lifecycle Management（以下 RLM）は、BizRobo! の運用管理機能�
 
 
 
-**BizRobo! Lite利用者**
+### BizRobo! Lite利用者
 
 - サービスが前提とする利用規模においては、RLMで得られるメリットは少ない。
 - 複数 Management Console を運用することがないため、開発用環境 → 本番用環境への連携についても発生しない。
@@ -143,14 +145,19 @@ Robot Lifecycle Management（以下 RLM）は、BizRobo! の運用管理機能�
 	**考えられるベネフィット**
 	- Management Console間の連携は発生しないものの、Design Studioからアップロードされたロボットファイル等のバージョン管理やスケジュール設定変更の履歴管理などをGitのヒストリーとして管理することができる。また、Git のヒストリー情報をもとに、特定のリビジョンに安全に切り戻すことができる。 
   
-**BizRobo! mini利用者**
+### BizRobo! mini利用者
 
 - RLMは利用できません。
 
 ---
 [^1]: 下記のダイアログから同期するオブジェクトを選択 ![[Pasted image 20250731073138.png]](https://github.com/1010-junji/br-notes/blob/main/RobotLifecycleManagement/project.pj_ua.repository.png)
+
 [^2]: BizRobo! Basic ユーザーで、大規模に運用している場合には Git連携ツールを用いてロボットのリリース管理を行うことは非常に有効だと思います。またそのような場合には、`prod=本番用`, `develop=開発用` だけでなく、テスト環境用のブランチを追加することでより厳密なバージョン管理を行うことが可能です。([ブランチ選択の方針](https://docshield.tungstenautomation.com/RPA/ja_JA/11.5.0-nlfihq5gwr/help/rpa_help/All_Shared/c_select_branchingstrategy.html))
+
 [^3]: パラメータの値は BizRobo! のバージョンごとに違うため、対象バージョンの公式ドキュメントを確認してください。
+
 [^4]: Management Console自体は1台であっても、クラスターにより論理的に分離している場合も含みます。
+
 [^5]: ロボットファイルのバージョンをチェックし、現在のBizRobo!バージョンより一定数古い場合にはアラートを発生させるなど
+
 [^6]: ロボットが参照しているURLに開発環境用のURLが残っている場合には、URLを変更して担当者に通知したうえで、本番環境へ登録するなど
